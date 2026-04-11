@@ -2,7 +2,8 @@ import random
 from math import gcd
 from qiskit import QuantumCircuit, transpile
 from qiskit_aer import AerSimulator
-from qiskit.circuit.library import QFT
+from qiskit.circuit.library import QFTGate
+
 
 
 def mult_mod15_a2():
@@ -40,7 +41,7 @@ def order_finding(a, N, n_qubits=4):
 
     qc.compose(gate, qubits=range(n_qubits, n_qubits + 4), inplace=True)
 
-    qc.append(QFT(n_qubits).inverse(), range(n_qubits))
+    qc.append(QFTGate(n_qubits).inverse(), range(n_qubits))
 
     qc.measure(range(n_qubits), range(n_qubits))
 
